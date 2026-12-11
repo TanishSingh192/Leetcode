@@ -1,24 +1,18 @@
-
-from itertools import zip_longest
-
 class Solution:
     def convert(self, s: str, numRows: int) -> str:
         if numRows == 1 or numRows >= len(s):
             return s
 
-        cycle = 2 * numRows - 2
-        parts = [s[::cycle]]
+        rows = [[] for _ in range(numRows)]
+        curr_row = 0
+        step = 1
 
-        for row in range(1, numRows - 1):
-            parts.extend(map(
-                "".join,
-                zip_longest(
-                    s[row::cycle],
-                    s[cycle - row::cycle],
-                    fillvalue=""
-                )
-            ))
+        for ch in s:
+            rows[curr_row].append(ch)
+            if curr_row == 0:
+                step = 1
+            elif curr_row == numRows - 1:
+                step = -1
+            curr_row += step
 
-        parts.append(s[numRows - 1::cycle])
-        return "".join(parts)
-
+        return "".join("".join(row) for row in rows)
